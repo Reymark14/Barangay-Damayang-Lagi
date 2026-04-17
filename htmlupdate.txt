@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Barangay Damayang Lagi | Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- LOGIN VIEW -->
+    <div id="loginView" class="view active-view">
+        <div class="glass-card">
+            <div class="login-grid">
+                <div class="login-form-wrapper">
+                    <div class="login-form">
+                        <h2>Login</h2>
+                        <div class="input-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="loginEmail" placeholder="admin123@tua.edu.ph" value="admin123@tua.edu.ph">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="loginPassword" placeholder="••••••" value="admin123">
+                        </div>
+                        <div class="forgot-row">
+                            <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                        </div>
+                        <button class="btn-login" id="doLoginBtn"><i class="fas fa-sign-in-alt"></i> LOG IN</button>
+                        <div class="signup-link">
+                            Don't have an account? <a href="#" id="goToSignupBtn">Sign up</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="brand-area">
+                    <div class="brand-header-row">
+                        <div class="brand-icon-wrapper"><i class="fas fa-landmark"></i></div>
+                        <div class="brand-text-group">
+                            <h1>Barangay Damayang Lagi</h1>
+                            <div class="tag">Management System · e-Services</div>
+                        </div>
+                    </div>
+                    <div class="barangay-img">
+                        <img src="https://placehold.co/600x400/eef2e6/2e5c2e?text=Barangay+Damayang+Lagi+Hall" alt="Barangay Hall">
+                    </div>
+                    <div class="hall-address"><i class="fas fa-map-pin"></i> Barangay Damayang Lagi Hall</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP VIEW -->
+    <div id="signupView" class="view">
+        <div class="glass-card">
+            <div class="signup-grid">
+                <div>
+                    <div class="brand-header-row" style="margin-bottom:1rem;">
+                        <div class="brand-icon-wrapper" style="width:55px;height:55px;"><i class="fas fa-users"></i></div>
+                        <div><h2 style="color:#1e3c2c;">Create Account</h2><p style="color:#4a5b42;">Barangay Damayang Lagi</p></div>
+                    </div>
+                    <div class="barangay-img"><img src="https://placehold.co/500x300/ffffff/3b6e3b?text=Barangay+Community" alt="community"></div>
+                </div>
+                <div>
+                    <form id="signupForm">
+                        <div class="form-row">
+                            <div class="input-group"><label>First Name</label><input type="text" id="firstName" placeholder="Juan"></div>
+                            <div class="input-group"><label>Middle Name</label><input type="text" id="middleName" placeholder="Santos"></div>
+                            <div class="input-group"><label>Last Name</label><input type="text" id="lastName" placeholder="Dela Cruz"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group"><label>Date of Birth</label><input type="date" id="dob"></div>
+                            <div class="input-group"><label>Gender</label><select id="gender"><option>Male</option><option>Female</option></select></div>
+                            <div class="input-group"><label>Civil Status</label><select id="civilStatus"><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+                        </div>
+                        <div class="input-group"><label>Address</label><input type="text" id="address" placeholder="Street, Barangay Damayang Lagi"></div>
+                        <div class="form-row">
+                            <div class="input-group"><label>Contact Number</label><input type="tel" id="contactNumber" placeholder="09123456789"></div>
+                            <div class="input-group"><label>Email</label><input type="email" id="signupEmail" placeholder="user@example.com"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group"><label>Password</label><input type="password" id="signupPassword"></div>
+                            <div class="input-group"><label>Confirm Password</label><input type="password" id="confirmPassword"></div>
+                        </div>
+                        <div style="display:flex;gap:1rem;margin-top:0.5rem;flex-wrap:wrap;">
+                            <button type="button" id="sendSignupBtn" class="btn-primary"><i class="fas fa-paper-plane"></i> SEND</button>
+                            <button type="button" id="backToLoginBtn" class="btn-outline"><i class="fas fa-arrow-left"></i> Back</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboardView" class="view">
+        <div class="dashboard-layout">
+            <div class="sidebar">
+                <div class="profile-summary">
+                    <div class="avatar-icon"><i class="fas fa-user-circle"></i></div>
+                    <h3 id="dashboardUserName">Juan Dela Cruz</h3>
+                    <span class="badge-id"><i class="fas fa-id-card"></i> Resident ID: 2025-001</span>
+                </div>
+                <div class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item active" data-tab="profile-tab"><i class="fas fa-user"></i> Barangay Profile</li>
+                        <li class="nav-item" data-tab="clearance-tab"><i class="fas fa-file-alt"></i> Barangay Clearance</li>
+                        <li class="nav-item" data-tab="business-tab"><i class="fas fa-store"></i> Business Permit</li>
+                        <li class="nav-item" data-tab="blotter-tab"><i class="fas fa-gavel"></i> Blotter Records</li>
+                        <li class="nav-item" data-tab="announce-tab"><i class="fas fa-bullhorn"></i> Announcement</li>
+                        <li class="nav-item" data-tab="calendar-tab"><i class="fas fa-calendar-alt"></i> Calendar Event</li>
+                        <li class="nav-item" data-tab="residents-tab"><i class="fas fa-users"></i> Residents</li>
+                        <li class="nav-item" data-tab="settings-tab"><i class="fas fa-cog"></i> Settings</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="main-content">
+                <div class="top-bar">
+                    <div class="dashboard-title"><i class="fas fa-home"></i> Barangay e-Services</div>
+                    <button id="logoutFromDashBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <div id="dynamicTabContent">
+                    <div id="profile-tab" class="tab-pane active-tab">
+                        <div class="info-card">
+                            <h3><i class="fas fa-id-badge"></i> Resident Profile</h3>
+                            <div class="profile-detail-row">
+                                <div><strong>Full Name:</strong> <span id="profileFullName">Juan Santos Dela Cruz</span></div>
+                                <div><strong>Gender:</strong> <span id="profileGender">Male</span></div>
+                                <div><strong>Date of Birth:</strong> <span id="profileDob">1985-06-15</span></div>
+                            </div>
+                            <div class="profile-detail-row">
+                                <div><strong>Contact:</strong> <span id="profileContact">09171234567</span></div>
+                                <div><strong>Address:</strong> <span id="profileAddress">23 Rizal St., Damayang Lagi</span></div>
+                                <div><strong>Civil Status:</strong> <span id="profileCivil">Married</span></div>
+                            </div>
+                            <div><strong>Email:</strong> <span id="profileEmail">admin123@tua.edu.ph</span></div>
+                            <div class="action-buttons">
+                                <button class="action-btn" data-quick="clearance"><i class="fas fa-stamp"></i> Request Clearance</button>
+                                <button class="action-btn action-btn-outline" data-quick="business"><i class="fas fa-chart-line"></i> Business Permit</button>
+                                <button class="action-btn action-btn-outline" data-quick="blotter"><i class="fas fa-book"></i> File Blotter</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="clearance-tab" class="tab-pane">
+                        <div class="info-card"><h3>Barangay Clearance</h3><p>Status: <strong>Ready for pick up</strong></p><button class="action-btn">Request New</button></div>
+                    </div>
+                    <div id="business-tab" class="tab-pane">
+                        <div class="info-card"><h3>Business Permit</h3><p>Permit #BP-2456 valid until Dec 2025</p><button class="action-btn action-btn-outline">Renew</button></div>
+                    </div>
+                    <div id="blotter-tab" class="tab-pane">
+                        <div class="info-card"><h3>Blotter Records</h3><p>No active case</p><button class="action-btn">+ File Complaint</button></div>
+                    </div>
+                    <div id="announce-tab" class="tab-pane">
+                        <div class="info-card"><h3>Announcement</h3><div class="announce-mock">📢 Barangay Assembly on April 15</div><div class="announce-mock">🚀 Medical Mission - April 20</div></div>
+                    </div>
+                    <div id="calendar-tab" class="tab-pane">
+                        <div class="info-card"><h3>Calendar Event</h3><div class="grid-cards"><div>🎉 Fiesta: May 15</div><div>📌 Clean-up: April 22</div></div></div>
+                    </div>
+                    <div id="residents-tab" class="tab-pane">
+                        <div class="info-card"><h3>Residents Directory</h3><p>Total: 1,284 residents</p></div>
+                    </div>
+                    <div id="settings-tab" class="tab-pane">
+                        <div class="info-card"><h3>Settings</h3><button class="action-btn action-btn-outline">Update Account</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentUser = null;
+function showToast(msg, isErr=false){ let t=document.createElement('div'); t.className='toast-msg'; t.style.background=isErr?'#b71c1c':'#1e562c'; t.innerHTML=`<i class="fas ${isErr?'fa-exclamation-triangle':'fa-check-circle'}"></i> ${msg}`; document.body.appendChild(t); setTimeout(()=>t.remove(),2800); }
+function setActiveView(id){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active-view')); document.getElementById(id).classList.add('active-view'); }
+function updateDashboardUI(u){ if(!u)return; document.getElementById('dashboardUserName').innerText=`${u.firstName||'Juan'} ${u.lastName||'Dela Cruz'}`; document.getElementById('profileFullName').innerText=`${u.firstName||'Juan'} ${u.middleName||'Santos'} ${u.lastName||'Dela Cruz'}`; document.getElementById('profileGender').innerText=u.gender||'Male'; document.getElementById('profileDob').innerText=u.dob||'1985-06-15'; document.getElementById('profileContact').innerText=u.contactNumber||'09171234567'; document.getElementById('profileAddress').innerText=u.address||'23 Rizal St., Damayang Lagi'; document.getElementById('profileCivil').innerText=u.civilStatus||'Married'; document.getElementById('profileEmail').innerText=u.email||'admin123@tua.edu.ph'; }
+document.getElementById('doLoginBtn').onclick=()=>{ let e=document.getElementById('loginEmail').value.trim(), p=document.getElementById('loginPassword').value.trim(); if((e==="admin123@tua.edu.ph"&&p==="admin123")||(e&&p)){ let s=localStorage.getItem('barangay_user'); currentUser=s?JSON.parse(s):{firstName:"Juan",lastName:"Dela Cruz",middleName:"Santos",gender:"Male",dob:"1985-06-15",contactNumber:"09171234567",address:"23 Rizal St., Damayang Lagi",civilStatus:"Married",email:e}; updateDashboardUI(currentUser); setActiveView('dashboardView'); showToast(`Welcome ${currentUser.firstName}!`); } else showToast("Invalid credentials",true); };
+document.getElementById('sendSignupBtn').onclick=()=>{ let fn=document.getElementById('firstName').value.trim(), ln=document.getElementById('lastName').value.trim(), em=document.getElementById('signupEmail').value.trim(), pwd=document.getElementById('signupPassword').value, cf=document.getElementById('confirmPassword').value; if(!fn||!ln||!em){ showToast("Required fields",true); return; } if(pwd!==cf){ showToast("Passwords don't match",true); return; } let newUser={firstName:fn,lastName:ln,middleName:document.getElementById('middleName').value,dob:document.getElementById('dob').value,gender:document.getElementById('gender').value,civilStatus:document.getElementById('civilStatus').value,address:document.getElementById('address').value,contactNumber:document.getElementById('contactNumber').value,email:em}; localStorage.setItem('barangay_user',JSON.stringify(newUser)); currentUser=newUser; updateDashboardUI(currentUser); showToast("Account created!"); setActiveView('dashboardView'); };
+document.getElementById('backToLoginBtn').onclick=()=>setActiveView('loginView');
+document.getElementById('goToSignupBtn').onclick=()=>setActiveView('signupView');
+document.getElementById('forgotPasswordLink').onclick=(e)=>{ e.preventDefault(); showToast("Contact Barangay Admin"); };
+document.getElementById('logoutFromDashBtn').onclick=()=>{ setActiveView('loginView'); showToast("Logged out"); };
+document.querySelectorAll('.nav-item').forEach(item=>{ item.onclick=()=>{ let tabId=item.getAttribute('data-tab'); document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active-tab')); document.getElementById(tabId).classList.add('active-tab'); document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); item.classList.add('active'); }; });
+document.querySelectorAll('[data-quick]').forEach(btn=>{ btn.onclick=()=>{ let action=btn.getAttribute('data-quick'); if(action==='clearance') document.querySelector('[data-tab="clearance-tab"]').click(); if(action==='business') document.querySelector('[data-tab="business-tab"]').click(); if(action==='blotter') document.querySelector('[data-tab="blotter-tab"]').click(); }; });
+</script>
+</body>
+</html>
